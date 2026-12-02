@@ -9,7 +9,8 @@ import { RouterOutlet } from '@angular/router';
 })
 
 export class AppComponent {
-  nombre = 'David_Seva';
+  minombre = 'David Seva';
+  
 }
 
 
