@@ -11,10 +11,9 @@ import { TasklistComponent } from './components/task/tasklist/tasklist.component
 import { TaskresumeComponent } from './components/task/taskresume/taskresume.component';
 
 
-
-
 export const routes: Routes = [
     {path:"home", component:HomeComponent},
+    {path:"", component:HomeComponent},
     {path:"login", component:LoginComponent},
     {path:"dashboard", component:DashboardComponent},
     {path:"signin", component:SigninComponent},
@@ -23,5 +22,7 @@ export const routes: Routes = [
     {path:"taskform", component:TaskformComponent},
     {path:"tasklist", component:TasklistComponent},
     {path:"taskresume", component:TaskresumeComponent},
-    
+
+    //Redireccion de URL.
+   // {path:"", redirectTo: 'login',pathMatch:'full'}
 ];
