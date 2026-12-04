@@ -13,11 +13,13 @@
 </ng-container>
 
 <ng-container *ngFor="let task of tasks">
+
     <ng-container [*ngSwitch]="task.status">
         <span *ngSwitchCase="'pending'">Pendiente</span>
         <span *ngSwitchCase="'in-progress'">En progreso</span>
         <span *ngSwitchCase="'completed'">Completada</span>
     </ng-container>
+    
 </ng-container>
 
 <ng-container *ngIf="task=="'pending'">
