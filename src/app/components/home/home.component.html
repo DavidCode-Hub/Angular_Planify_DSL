@@ -19,6 +19,7 @@
 
 
 <p><strong>ng-container [ngSwitch] y *ngSwitchCase</strong></p>
+
 <ng-container *ngFor="let task of tasks">
     <p><span>{{task.title}}</span></p>
     <ng-container [ngSwitch]="task.status">
@@ -29,21 +30,67 @@
 
 </ng-container>
 
-
+<!--ng-container *ngFor *ngIf y [ngSwitch] con *ngSwitchCase-->
+<p><strong>ng-container *ngFor *ngIf y [ngSwitch] con *ngSwitchCase</strong></p>
 <ng-container *ngIf="tasks.length>0; else noTask">
     <ng-container *ngFor="let task of tasks">
-        <ng-container *ngIf="task.status=='pending'">
+        <table>
+            <ng-container *ngIf="task.status=='pending'">
 
-            <ng-container [ngSwitch]="task.status">
+                <!-- <ng-container [ngSwitch]="task.status">
                 <span *ngSwitchCase="'pending'">Pendiente</span>
                 <span *ngSwitchCase="'in-progress'">En progreso</span>
                 <span *ngSwitchCase="'completed'">Completada</span>
-            </ng-container>
-            <p><span>{{task.title}}</span></p>
+            </ng-container> -->
 
-        </ng-container>
+                <tr>
+                    <th>{{task.title}}</th>
+                    <th>{{task.status}}</th>
+
+                </tr>
+
+            </ng-container>
+        </table>
     </ng-container>
 </ng-container>
+
+
+
+<!-- anotaciones @if @for-->
+<p><strong>anotaciones if for</strong></p>
+<ng-container *ngIf="tasks.length>0; else noTask">
+    <table border="2">
+        <thead>
+            <tr>
+                <td>
+                    Titulo
+                </td>
+                <td>
+                    Estado
+                </td>
+                <td>
+                    Prioridad
+                </td>
+            </tr>
+        </thead>
+        @for (task of tasks; track task.id) {
+
+        <tr>
+            <td>{{task.title}}</td>
+            <td>@switch (task.status){
+                @case ('pending'){Pendiente}
+                @case ('completed'){Completado}
+                @case ('in-progress'){Pendiente}
+                }
+            </td>
+            <td>{{task.priority}}</td>
+        </tr>
+        
+        }
+    </table>
+</ng-container>
+
+
 
 
 
@@ -52,3 +99,6 @@
         <span class="visually-hidden">Loading...</span>
     </div>
 </ng-template>
+
+<p><strong>--------------Reto 6.1 --------------</strong></p>
+
