@@ -85,7 +85,7 @@
             </td>
             <td>{{task.priority}}</td>
         </tr>
-        
+
         }
     </table>
 </ng-container>
@@ -99,6 +99,71 @@
         <span class="visually-hidden">Loading...</span>
     </div>
 </ng-template>
-
+<br>
 <p><strong>--------------Reto 6.1 --------------</strong></p>
 
+<div class="container">
+
+    @if (tasks.length > 0) {
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Descripcion</th>
+                <th scope="col">Prioridad</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @for (task of tasks; track task.id) {
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+
+                <td>
+                    <i class="bi" [ngClass]="{
+                        'bi-arrow-down-circle-fill':(task.priority == 'low' || task.priority== 'medium') && task.status !='completed',
+                        'bi-arrow-up-circle-fill':(task.priority == 'medium' || task.priority =='high' )&& task.status !='completed'}"></i>
+                    <i class="badge" [ngClass]="{
+                        'bg-info':task.priority== 'low',
+                        'bg-warning text-dark':task.priority== 'medium',
+                        'bg-danger':task.priority== 'high'}">{{task.priority}}</i>
+
+                </td>
+
+
+                @switch (task.status) {
+                @case ('pending') {
+                <td style="background-color: red;">
+                    <i class="bi bi-caret-right-fill"></i><span>Pendiente</span>
+                </td>
+                }
+                @case ('in-progress') {
+                <td style="background-color: rgb(146, 255, 168);">
+                    <i class="bi bi-check-lg"></i><span> En Progreso</span>
+                </td>
+                }
+                @default {
+                <td style="background-color: rgb(146, 255, 168);">
+                    <i class="bi bi-check-lg"></i><span> Completada</span>
+                </td>
+                }
+                }
+
+
+
+                <td>{{ task.dueAt }}</td>
+            </tr>
+            }
+
+        </tbody>
+    </table>
+    } @else {
+    <div class="alert alert-info">
+        No hay tareas disponibles
+    </div>
+    }
+
+</div>
