@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Task } from '../../model/Task';
+import { PipeTresPuntos} from '../../pipes/truncate.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule],
+  imports: [CommonModule, PipeTresPuntos],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -18,6 +19,7 @@ export class HomeComponent {
 
 
   tasks : Task []= [
+    
   {
     id: 'task-001',
     title: 'Preparar presentación de Angular',

@@ -113,17 +113,19 @@
                 <th scope="col">Prioridad</th>
                 <th scope="col">Estado</th>
                 <th scope="col">Fecha</th>
+                <th scope="col">Acciones</th>
             </tr>
         </thead>
         <tbody>
 
             @for (task of tasks; track task.id) {
             <tr>
-                <td>{{ task.title }}</td>
-                <td>{{ task.description }}</td>
+                <td>{{ task.title | titlecase }}</td>
+                <td>{{ task.description | truncate:20}}</td> <!-- Pipe Personalizado hay que importar la personalización en el componente que vayamos a usar -->
 
                 <td>
-                    <i class="bi" [ngClass]="{
+                    <i class="bi"
+                        [ngClass]="{
                         'bi-arrow-down-circle-fill':(task.priority == 'low' || task.priority== 'medium') && task.status !='completed',
                         'bi-arrow-up-circle-fill':(task.priority == 'medium' || task.priority =='high' )&& task.status !='completed'}"></i>
                     <i class="badge" [ngClass]="{
@@ -147,14 +149,15 @@
                 }
                 @default {
                 <td style="background-color: rgb(146, 255, 168);">
-                    <i class="bi bi-check-lg"></i><span> Completada</span>
+                    <i class="bi bi-arrow-return-right"></i><span> Completada</span>
                 </td>
                 }
                 }
 
 
 
-                <td>{{ task.dueAt }}</td>
+                <td [ngStyle]="{'background-color': task.priority === 'high' ? 'red' : 'inherit'}">{{ task.dueAt | date:'dd/MM/yyyy' }}</td>
+                <td><i class="bi bi-pencil-square"></i><i class="bi bi-trash"></i> </td>
             </tr>
             }
 
@@ -162,7 +165,7 @@
     </table>
     } @else {
     <div class="alert alert-info">
-        No hay tareas disponibles
+        <p>No hay tareas disponibles</p>
     </div>
     }
 
