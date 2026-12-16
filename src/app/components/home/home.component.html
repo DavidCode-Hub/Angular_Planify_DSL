@@ -138,7 +138,7 @@
 
                 @switch (task.status) {
                 @case ('pending') {
-                <td style="background-color: red;">
+                <td style="background-color: rgb(231, 122, 122);">
                     <i class="bi bi-caret-right-fill"></i><span>Pendiente</span>
                 </td>
                 }
@@ -153,9 +153,6 @@
                 </td>
                 }
                 }
-
-
-
                 <td [ngStyle]="{'background-color': task.priority === 'high' ? 'red' : 'inherit'}">{{ task.dueAt | date:'dd/MM/yyyy' }}</td>
                 <td><i class="bi bi-pencil-square"></i><i class="bi bi-trash"></i> </td>
             </tr>
