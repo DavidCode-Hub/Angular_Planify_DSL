@@ -2,10 +2,10 @@
   <input type="text" placeholder="Introduce un texto aquí!" (keyup)="buscarTarea($event)"/>
 </div>
 
-
+<!-- Tabla normal -->
 <div class="container">
 
-    @if (tasks.length > 0) {
+    @if (tasks().length > 0) {
     <table class="table table-striped">
         <thead>
             <tr>
@@ -19,7 +19,7 @@
         </thead>
         <tbody>
 
-            @for (task of tasks; track task.id) {
+            @for (task of tasks(); track task.id) {
             <tr [ngStyle]="{'text-decoration':task.status=='completed'?'line-through':'none'}">
                 <td>{{ task.title | titlecase }}</td>
                 <td>{{ task.description | truncate:20}}</td> <!-- Pipe Personalizado hay que importar la personalización en el componente que vayamos a usar -->
@@ -70,7 +70,7 @@
 </div>
 
 
-
+<!-- Tabla FILTRADA -->
 <div class="container">
 
     @if (taskFilter.length > 0) {
@@ -134,5 +134,9 @@
         <p>No hay tareas disponibles</p>
     </div>
     }
-
+    
+    <span>Total tareas:  {{totalTareas}}</span>
+    <span>Total pendientes:  {{totalPendientes}}</span>
+    <span>Total completadas:  {{totalCompletadas}}</span>
+    
 </div>

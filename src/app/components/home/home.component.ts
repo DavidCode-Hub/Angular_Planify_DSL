@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Task } from '../../model/Task';
 import { PipeTresPuntos } from '../../pipes/truncate.pipe';
 import { TasklistComponent } from '../task/tasklist/tasklist.component';
@@ -12,6 +12,21 @@ import { TasklistComponent } from '../task/tasklist/tasklist.component';
 })
 
 export class HomeComponent {
+
+  contador=signal(0)
+  sumarContador(){
+    this.contador.update((value)=>{return value+1})
+  }
+  
+  restarContador(){
+    this.contador.update((value)=>{return value-1})
+  }
+
+  resetearContador(){
+    this.contador.set(0)
+  }
+
+
   obtenerSuma() {
     let a = 2, b = 3;
     return a + b;
@@ -64,4 +79,6 @@ export class HomeComponent {
       dueAt: '2026-04-12T20:00:00'
     }
   ];
+
+
 }

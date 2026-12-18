@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { PipeTresPuntos } from '../../../pipes/truncate.pipe';
 import { Task } from '../../../model/Task';
 
@@ -30,10 +30,7 @@ export class TasklistComponent {
     }
   }
  
-
-  
-
-  tasks: Task[] = [
+  tasks = signal<Task[]> ([
 
     {
       id: 'task-001',
@@ -80,10 +77,10 @@ export class TasklistComponent {
       createdAt: '2026-04-05T08:45:00',
       dueAt: '2026-04-12T20:00:00'
     }
-  ];
+  ]);
   
   taskFilter=structuredClone(this.tasks)
-
+  //Devuelve un array filtrado que después se usa en el @for (task of tasks; track task.id)
   buscarTarea(evento:Event):void{
     const campoBusqueda = evento.target as HTMLInputElement;
     const valorBusqueda = campoBusqueda.value;
@@ -92,10 +89,14 @@ export class TasklistComponent {
     
     //Filtrado
 
-    this.taskFilter= this.tasks.filter((text)=>{return text.priority.includes(valorBusqueda)})
+    //this.taskFilter= this.tasks.filter((text)=>{return text.priority.includes(valorBusqueda)})
     console.log(this.taskFilter);
-    
-
-    
+  
   }
+
+  totalTareas=0
+  totalPendientes=0
+  totalCompletadas=0
+
+
 }
