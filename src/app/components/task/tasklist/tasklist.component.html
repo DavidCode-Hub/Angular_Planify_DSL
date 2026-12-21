@@ -26,13 +26,20 @@
 
                 <td>
                     <i class="bi" [ngClass]="{
-                        'bi-arrow-down-circle-fill':(task.priority == 'low' || task.priority== 'medium') && task.status !='completed',
-                        'bi-arrow-up-circle-fill':(task.priority == 'medium' || task.priority =='high' )&& task.status !='completed'}"></i>
-                        
+                        'bi-arrow-up-circle-fill':(task.priority =='high')&& task.status !='completed'}" (click)="bajarPrioridad(task)"></i>
+
+                    <i class="bi" [ngClass]="{
+                        'bi-arrow-up-circle-fill':(task.priority== 'medium') && task.status !='completed'}" (click)="subirPrioridad(task)"></i>
+                        <i class="bi" [ngClass]="{
+                        'bi-arrow-down-circle-fill':(task.priority== 'medium') && task.status !='completed'}" (click)="bajarPrioridad(task)"></i>
+
+                    <i class="bi" [ngClass]="{
+                        'bi-arrow-down-circle-fill':(task.priority == 'low') && task.status !='completed'}" (click)="subirPrioridad(task)"></i>
+
                     <i class="badge" [ngClass]="{
                         'bg-info':task.priority== 'low',
                         'bg-warning text-dark':task.priority== 'medium',
-                        'bg-danger':task.priority== 'high'}"><span (click)="cambiarPrioridad(task)">{{task.priority}}</span></i>
+                        'bg-danger':task.priority== 'high'}"><span >{{task.priority}}</span></i>
 
                 </td>
 
@@ -95,12 +102,14 @@
                 <td>
                     <i class="bi" [ngClass]="{
                         'bi-arrow-down-circle-fill':(task.priority == 'low' || task.priority== 'medium') && task.status !='completed',
-                        'bi-arrow-up-circle-fill':(task.priority == 'medium' || task.priority =='high' )&& task.status !='completed'}"></i>
+                        'bi-arrow-up-circle-fill':(task.priority =='high')&& task.status !='completed'}" (click)="bajarPrioridad(task)"></i>
+                        <i class="bi" [ngClass]="{
+                        'bi-arrow-up-circle-fill':(task.priority== 'medium') && task.status !='completed'}" (click)="subirPrioridad(task)"></i>
                         
                     <i class="badge" [ngClass]="{
                         'bg-info':task.priority== 'low',
                         'bg-warning text-dark':task.priority== 'medium',
-                        'bg-danger':task.priority== 'high'}"><span (click)="cambiarPrioridad(task)">{{task.priority}}</span></i>
+                        'bg-danger':task.priority== 'high'}"><span >{{task.priority}}</span></i>
 
                 </td>
 

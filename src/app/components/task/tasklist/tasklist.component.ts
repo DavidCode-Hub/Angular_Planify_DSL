@@ -11,7 +11,22 @@ import { Task } from '../../../model/Task';
 })
 export class TasklistComponent {
 
-  cambiarPrioridad(task: Task): void {
+  bajarPrioridad(task: Task): void {
+    switch (task.priority) {
+      case 'high':
+        task.priority = 'medium'
+        break;
+
+      case 'medium':
+        task.priority = 'low'
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  subirPrioridad(task: Task): void {
     switch (task.priority) {
       case 'low':
         task.priority = 'medium'
@@ -19,10 +34,6 @@ export class TasklistComponent {
 
       case 'medium':
         task.priority = 'high'
-        break;
-
-        case 'high':
-        task.priority = 'low'
         break;
 
       default:
@@ -79,7 +90,7 @@ export class TasklistComponent {
     }
   ]);
   
-  taskFilter=structuredClone(this.tasks)
+  taskFilter=structuredClone(this.tasks())
   //Devuelve un array filtrado que después se usa en el @for (task of tasks; track task.id)
   buscarTarea(evento:Event):void{
     const campoBusqueda = evento.target as HTMLInputElement;
@@ -89,7 +100,7 @@ export class TasklistComponent {
     
     //Filtrado
 
-    //this.taskFilter= this.tasks.filter((text)=>{return text.priority.includes(valorBusqueda)})
+    this.taskFilter= this.tasks().filter((text)=>{return text.priority.includes(valorBusqueda)})
     console.log(this.taskFilter);
   
   }
@@ -97,6 +108,5 @@ export class TasklistComponent {
   totalTareas=0
   totalPendientes=0
   totalCompletadas=0
-
 
 }
